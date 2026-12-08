@@ -34,8 +34,24 @@ a{color:var(--g)}
 .opt.ok{border-color:var(--g2);background:#E6F0EA}.opt.ok .m{background:var(--g2);color:var(--iv)}
 .opt.no{border-color:var(--red);background:#F8EDE6}.opt.no .m{background:var(--red);color:#fff}
 .scene{border-radius:16px;background:var(--g);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.veil{position:absolute;inset:0;background:rgba(14,59,44,.55);display:flex;align-items:flex-end;z-index:5;animation:fade .3s ease}
-.sheet{width:100%;max-height:100%;overflow-y:auto;background:var(--iv);border-radius:20px 20px 0 0;padding:18px 22px 24px;display:flex;flex-direction:column;gap:10px;animation:rise .45s cubic-bezier(.22,.7,.2,1)}
+.veil{position:fixed;inset:0;background:rgba(14,59,44,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50;animation:fade .3s ease;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.sheet{width:100%;max-width:440px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;background:var(--iv);border-radius:20px;padding:18px 22px 24px;display:flex;flex-direction:column;gap:10px;box-shadow:0 24px 60px rgba(14,30,22,.35);animation:popin .4s cubic-bezier(.22,.7,.2,1)}
+@keyframes popin{from{transform:scale(.92);opacity:0}}
+/* desktop */
+@media (min-width:900px){
+  body{padding:28px 24px}
+  #app{border-radius:24px;min-height:calc(100vh - 56px)}
+  #app.v-game,#app.v-acct{max-width:620px}
+  #app.v-home{max-width:1180px}
+  .home{display:grid;grid-template-columns:400px minmax(0,1fr);grid-template-areas:"top top" "intro cards" "sound cards" "fact cards" "share cards" "note cards";grid-template-rows:auto auto auto auto auto 1fr;column-gap:8px;padding-bottom:8px}
+  .h-top{grid-area:top;padding:18px 28px 8px}.h-intro{grid-area:intro;padding-top:28px!important}.h-sound{grid-area:sound}.h-fact{grid-area:fact}.h-share{grid-area:share}.h-note{grid-area:note}
+  .h-cards{grid-area:cards;margin:12px 28px 24px 22px!important;padding:24px;border-radius:20px;background:#EFE8D9}
+  .h-cards h2{font-size:28px!important}
+  .cardgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important}
+  .card{height:200px!important}
+  .sheet{max-width:520px;padding:24px 30px 30px}
+}
+@media (min-width:900px) and (max-width:1100px){.cardgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 .fact{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;background:var(--g);color:var(--iv)}
 .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s .15s ease forwards}.slow{animation-duration:9s}
 .tw{animation:tw 3s ease-in-out infinite}.mv{transform-box:fill-box;animation:float 3s ease-in-out infinite}
@@ -63,7 +79,7 @@ a{color:var(--g)}
     <p id="boot" style="color:#4F5E56">Memuatkan permainan…</p>
   </div>
 </main>
-<script src="config.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="config.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
