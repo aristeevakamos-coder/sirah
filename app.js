@@ -293,14 +293,14 @@ function viewAccount() {
   if (!st.me) {
     const dots = [0, 1, 2, 3].map((i) => '<div style="width:16px;height:16px;border-radius:50%;' + (i < st.pin.length ? 'background:#0E3B2C' : 'border:1.5px solid #A8854D') + '"></div>').join('');
     const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'del'].map((k) => k ? '<button type="button" data-a="key" data-v="' + k + '" aria-label="' + (k === 'del' ? esc(u.del) : k) + '" style="min-height:56px;border-radius:14px;border:1px solid #D6C9AC;background:#FBF8F1;color:#0E3B2C;font-size:22px;font-family:\'Cormorant Garamond\',serif;font-weight:600">' + (k === 'del' ? '⌫' : k) + '</button>' : '<span></span>').join('');
-    return head + '<form data-f="login" style="padding:10px 26px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px" class="rise">' +
+    return head + '<form data-f="login" class="login" style="padding:10px 26px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px" class="rise">' +
       '<div style="font-family:Amiri,serif;font-size:26px;color:#1E5B45" lang="ar" dir="rtl">السيرة النبوية</div><p style="margin:0;max-width:320px;font-size:14px;line-height:1.55;color:#4F5E56">' + esc(u.loginIntro) + '</p>' +
       '<label for="pname" class="kick" style="align-self:stretch;text-align:left">' + esc(u.nameLabel) + '</label><input id="pname" name="pname" type="text" maxlength="24" autocomplete="nickname" value="' + esc(st.name) + '" placeholder="' + esc(u.namePh) + '" style="align-self:stretch;min-height:50px;padding:0 14px;border-radius:12px;border:1px solid #C9B88F;background:#FBF8F1;font-size:16px;color:#1B2B24">' +
       '<div class="kick" style="align-self:stretch;text-align:left">' + esc(u.pinLabel) + '</div><div class="' + (st.shake ? 'shake' : '') + '" role="status" aria-label="' + st.pin.length + ' / 4" style="display:flex;gap:14px">' + dots + '</div>' +
       '<div style="width:264px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">' + keys + '</div>' +
       '<div role="status" style="min-height:20px;font-size:13px;color:#7A2E14">' + esc(st.msg) + '</div><button type="submit" class="btn" style="min-height:52px">' + esc(u.enter) + '</button><p style="margin:0;font-size:12px;line-height:1.5;color:#6B7A72">' + esc(u.pinNote) + '</p><p style="margin:0;font-size:12px;line-height:1.5;color:#6B7A72">' + esc((Store.mode === 'shared' || Store.mode === 'api') ? u.shared : u.device) + '</p></form>';
   }
-  const tabs = '<nav aria-label="' + esc(u.profile) + '" style="padding:4px 22px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">' + [['profile', u.profile], ['rank', u.rank], ['logout', u.logout]].map(([id, l]) => '<button type="button" data-a="tab" data-v="' + id + '" aria-pressed="' + (st.acctTab === id) + '" style="min-height:44px;border-radius:12px;font-size:13px;font-weight:600;' + (st.acctTab === id ? 'background:#0E3B2C;color:#F5F0E6;border:0' : 'background:transparent;color:#0E3B2C;border:1px solid #C9B88F') + '">' + esc(l) + '</button>').join('') + '</nav>';
+  const tabs = '<nav class="acctabs" aria-label="' + esc(u.profile) + '" style="padding:4px 22px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">' + [['profile', u.profile], ['rank', u.rank], ['logout', u.logout]].map(([id, l]) => '<button type="button" data-a="tab" data-v="' + id + '" aria-pressed="' + (st.acctTab === id) + '" style="min-height:44px;border-radius:12px;font-size:13px;font-weight:600;' + (st.acctTab === id ? 'background:#0E3B2C;color:#F5F0E6;border:0' : 'background:transparent;color:#0E3B2C;border:1px solid #C9B88F') + '">' + esc(l) + '</button>').join('') + '</nav>';
   const note = st.note ? '<div class="rise" role="status" style="margin:12px 22px 0;padding:10px 12px;border-radius:10px;background:#E6F0EA;color:#14523A;font-size:13px">' + esc(st.note) + '</div>' : '';
   return head + tabs + note + (st.acctTab === 'rank' ? viewRank() : viewProfile());
 }
@@ -315,13 +315,13 @@ function viewProfile() {
   }).join('');
   const hist = (p.history || []).length ? p.history.slice(0, 12).map((h) => '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid #E3DBC8"><div><div style="font-size:14px;font-weight:500">' + esc(gameName(h.g)) + '</div><div style="font-size:11px;color:#6B7A72">' + esc(h.d) + '</div></div><div class="serif" style="font-size:20px;font-weight:600;color:#1E5B45">+' + Number(h.pts) + '</div></div>').join('') : '<p style="font-size:13px;color:#6B7A72">' + esc(u.noHistory) + '</p>';
   const myRank = st.myRank ? '#' + st.myRank : '–';
-  return '<div class="rise" style="padding:14px 22px 28px;display:flex;flex-direction:column;gap:14px">' +
+  return '<div class="rise prof" style="padding:14px 22px 28px;display:flex;flex-direction:column;gap:14px"><div class="pl" style="display:flex;flex-direction:column;gap:14px">' +
     '<div style="border-radius:18px;background:#0E3B2C;color:#F5F0E6;padding:18px;display:flex;gap:14px;align-items:center"><svg width="110" height="130" viewBox="0 0 60 70" fill="none" stroke="#E9DCC0" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 110px"><path d="M8 66h44" stroke="#2D5A47"></path><g class="sway">' + svgPaths(PALM[sg], 'draw') + dates + '</g></svg>' +
     '<div><div class="kick" style="color:#C9A86A">' + esc(u.streakTitle) + '</div><div class="serif" style="font-size:44px;font-weight:600;line-height:1">' + s + '</div><div style="font-size:13px;color:#C9D8CE">' + esc(u.days) + ' · ' + esc(u.stages[sg]) + '</div><div style="margin-top:10px;font-size:12px;color:#F5E6B8">◆ ' + (p.freezes || 0) + ' ' + esc(u.freeze) + '</div></div></div>' +
     '<div><div class="kick">' + esc(u.week) + '</div><div style="margin-top:8px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px">' + week + '</div><div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;color:#5C6B63"><span>● ' + esc(u.played) + '</span><span style="color:#8A6A35">◆ ' + esc(u.saved) + '</span><span>○ ' + esc(u.missed) + '</span></div></div>' +
     '<div style="padding:12px 14px;border-radius:12px;border:1px solid #DCCFB4;background:#FBF8F1"><div class="serif" style="font-size:16px;line-height:1.4">' + esc(u.hadith) + '</div><div style="margin-top:4px;font-size:11px;color:#7A5E2E">' + esc(u.hadithSrc) + '</div></div>' +
     '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><div style="padding:12px;border-radius:12px;background:#FBF8F1;border:1px solid #DCCFB4"><div style="font-size:11px;color:#5C6B63">' + esc(u.total) + '</div><div class="serif" style="font-size:28px;font-weight:600;color:#0E3B2C">' + (p.total || 0) + '</div></div><div style="padding:12px;border-radius:12px;background:#FBF8F1;border:1px solid #DCCFB4"><div style="font-size:11px;color:#5C6B63">' + esc(u.rankNow) + '</div><div class="serif" style="font-size:28px;font-weight:600;color:#0E3B2C">' + myRank + '</div></div></div>' +
-    '<div><div class="kick">' + esc(u.history) + '</div><div style="margin-top:6px">' + hist + '</div></div></div>';
+    '</div><div class="pr"><div class="kick">' + esc(u.history) + '</div><div style="margin-top:6px">' + hist + '</div></div></div>';
 }
 function viewRank() {
   const u = U();
@@ -333,7 +333,7 @@ function viewRank() {
     const mine = r.key === st.meKey, pts = st.period === 'week' ? r.weekPts || 0 : r.total || 0, s = liveStreak(r);
     return '<div style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;' + (mine ? 'background:#E6F0EA;border:1px solid #1E5B45' : 'background:#FBF8F1;border:1px solid #E3DBC8') + '"><div style="flex:0 0 30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;' + (i < 3 ? 'background:#0E3B2C;color:#E9C46A' : 'background:#F0E8D6;color:#7A5E2E') + '">' + (i + 1) + '</div><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(r.name) + (mine ? ' (' + esc(u.you) + ')' : '') + '</div><div style="font-size:11px;color:#6B7A72">' + s + ' ' + esc(u.streakSub) + ' · ' + esc(u.stages[stageOf(s)]) + '</div></div><div class="serif" style="font-size:20px;font-weight:600;color:#0E3B2C">' + Number(pts) + '</div></div>';
   }).join('');
-  return '<div class="rise" style="padding:14px 22px 28px;display:flex;flex-direction:column;gap:10px">' + per + '<p style="margin:0;font-size:12px;color:#6B7A72">' + esc((Store.mode === 'shared' || Store.mode === 'api') ? u.shared : u.device) + '</p>' + rows + '</div>';
+  return '<div class="rise rankw" style="padding:14px 22px 28px;display:flex;flex-direction:column;gap:10px">' + per + '<p style="margin:0;font-size:12px;color:#6B7A72">' + esc((Store.mode === 'shared' || Store.mode === 'api') ? u.shared : u.device) + '</p>' + rows + '</div>';
 }
 async function loadBoard() {
   const p = st.period; st.board = null; st.boardFor = '';
@@ -401,7 +401,7 @@ function quizSheet(Q, label) {
 function endHtml(T, endPaths, total) {
   const u = U(), g = game;
   const saveLine = g.saveState === 'saving' ? u.loading : g.saveState === 'saved' ? u.savedOk : g.saveState === 'err' ? u.saveErr : g.saveState === 'need' ? u.saveHint : '';
-  return '<div class="rise" style="position:absolute;inset:0;z-index:6;background:#F5F0E6;padding:28px 24px 24px;overflow-y:auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px">' +
+  return '<div class="rise gend" style="position:absolute;inset:0;z-index:6;background:#F5F0E6;padding:28px 24px 24px;overflow-y:auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px">' +
     '<div class="scene" style="width:100%;height:180px;flex:none"><svg width="300" height="150" viewBox="0 0 160 80" fill="none" stroke="#E9DCC0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + svgPaths(endPaths, 'draw') + '</svg></div>' +
     '<div class="kick">' + esc(T.endKicker) + '</div><h1 class="serif" style="margin:0;font-size:32px;font-weight:600;line-height:1.05;color:#0E3B2C">' + esc(T.endTitle) + '</h1><div class="serif" style="font-size:48px;font-weight:600;line-height:1;color:#1E5B45">' + g.points + ' ' + esc(u.pts) + '</div><div style="font-size:12px;color:#5C6B63">' + g.firstTry + ' / ' + total + ' ' + esc(u.firstTry) + '</div>' +
     (saveLine ? '<div role="status" style="font-size:13px;color:' + (g.saveState === 'need' ? '#7A5E2E' : '#14523A') + '">' + esc(saveLine) + '</div>' : '') + (g.msgs || []).map((m) => '<div style="font-size:13px;color:#8A6A35">◆ ' + esc(m) + '</div>').join('') +
@@ -434,9 +434,18 @@ function resume() {
   render();
   if (g.cfg.loop) startLoop();
 }
+function shuffleQ(Q) {
+  const n = (Q.tr && Q.tr.ms && Q.tr.ms[1] || []).length;
+  if (n < 3) return Q;
+  const perm = Array.from({ length: n }, (_, i) => i);
+  for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [perm[i], perm[j]] = [perm[j], perm[i]]; }
+  const tr = {};
+  for (const [l, t] of Object.entries(Q.tr)) { const c = t.slice(); c[1] = perm.map((i) => t[1][i]); tr[l] = c; }
+  return Object.assign({}, Q, { a: perm.indexOf(Q.a), tr });
+}
 function startGame(id) {
   const cfg = CFG[id];
-  game = { id, cfg, stage: 0, phase: 'act', wrong: [], solved: false, points: 0, firstTry: 0, qs: cfg.qs() };
+  game = { id, cfg, stage: 0, phase: 'act', wrong: [], solved: false, points: 0, firstTry: 0, qs: cfg.qs().map(shuffleQ) };
   cfg.init(game);
   render();
   if (cfg.loop) startLoop();
@@ -454,8 +463,23 @@ function startLoop() {
 }
 function renderGame() {
   const g = game, html = g.cfg.view(g);
-  app.innerHTML = '<div style="position:relative;min-height:100vh;display:flex;flex-direction:column;padding-bottom:28px">' + html + '</div>';
+  app.innerHTML = '<div class="gw" style="position:relative;min-height:100vh;display:flex;flex-direction:column;padding-bottom:28px">' + html + '</div>';
+  if (WIDE.matches) splitCols(app.firstElementChild);
   if (g.cfg.after) g.cfg.after(g);
+}
+// desktop: stage on the left, everything else on the right
+const WIDE = window.matchMedia('(min-width: 900px)');
+WIDE.addEventListener && WIDE.addEventListener('change', () => render());
+function splitCols(w) {
+  const stage = w.querySelector(':scope > .gstage');
+  if (!stage) return;
+  const cols = document.createElement('div'); cols.className = 'gcols';
+  const L = document.createElement('div'); L.className = 'gl';
+  const R = document.createElement('div'); R.className = 'gr';
+  const kids = Array.from(w.children);
+  w.insertBefore(cols, kids[2] || null);
+  cols.append(L, R); L.append(stage);
+  kids.slice(2).forEach((k) => { if (k === stage || k.classList.contains('veil') || k.classList.contains('gend')) return; R.append(k); });
 }
 const dataT = (k) => D[k].text[st.lang];
 const stdTop = (g, k) => gameHeader(dataT(k).game, g.phase === 'end' ? dataT(k).endTitle : U().stage + ' ' + (g.stage + 1) + ' / ' + g.qs.length) + progressBar(g.qs.length, g.stage, g.phase === 'end');
@@ -499,7 +523,7 @@ CFG.hijrah = {
     const nextName = g.reached ? T.goalEnd : T.goalNext + ' ' + (g.stage + 1) + ': ' + qTr(g.qs[g.stage])[5];
     const status = g.phase === 'end' ? T.endTitle : T.checkpoint + ' ' + Math.min(g.stage + 1, 10) + ' / 10';
     return gameHeader(T.game, status) + progressBar(10, g.reached ? 10 : g.stage, g.phase === 'end') +
-      '<div style="margin:10px 20px 0;position:relative;border-radius:16px;overflow:hidden;background:#0E3B2C"><svg viewBox="0 0 350 470" role="img" aria-label="' + esc(T.mapLabel) + '" style="display:block;width:100%;height:auto">' +
+      '<div class="gstage gmap" style="margin:10px 20px 0;position:relative;border-radius:16px;overflow:hidden;background:#0E3B2C"><svg viewBox="0 0 350 470" role="img" aria-label="' + esc(T.mapLabel) + '" style="display:block;width:100%;height:auto">' +
       '<path d="M0 0h38c-8 40 6 80-4 120s8 90 0 130 6 100-2 140 4 60 0 80H0z" fill="#123E48"></path><path d="M180 90c30-10 60 0 80 20M120 250c40-20 90-10 120 10M260 300c20 10 40 30 50 60" fill="none" stroke="#1A4A38" stroke-width="10" stroke-linecap="round"></path>' + stars +
       '<path d="M' + pts.map((p) => p.join(' ')).join(' L') + '" fill="none" stroke="#5E7A5E" stroke-width="1.4" stroke-dasharray="2 5" stroke-linecap="round"></path>' +
       '<text x="14" y="250" fill="#6F9AA3" font-size="9" letter-spacing="2" transform="rotate(-90 14 250)">' + esc(T.sea) + '</text><path d="M216 44a12 12 0 0 1 24 0M212 44h32v12h-32zM250 56V30M247 30h6" fill="none" stroke="#E9DCC0" stroke-width="1.2"></path><text x="228" y="72" fill="#E9DCC0" font-size="10" text-anchor="middle">' + esc(T.quba) + '</text>' +
@@ -526,7 +550,7 @@ CFG.madinah = {
     const ghost = g.phase !== 'end' && !g.solved ? S[s].paths.map((d) => '<path d="' + d + '" stroke="#C9A86A" stroke-dasharray="2 3" opacity=".7"></path>').join('') : '';
     const res = R.map((l, i) => '<button type="button" data-a="res" data-i="' + i + '" class="' + (g.bad === i ? (g.shakeN % 2 ? 'shake' : 'shake2') : '') + '" style="min-height:96px;border-radius:14px;border:1px solid #D6C9AC;background:#FBF8F1;color:#1B2B24;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1E5B45" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + M.icons[i] + '"></path></svg><span style="font-size:12px;font-weight:500;line-height:1.25;text-align:center">' + esc(l) + '</span></button>').join('');
     return stdTop(g, 'madinah') +
-      '<div class="scene" style="margin:12px 22px 0;height:220px"><svg width="330" height="186" viewBox="0 0 160 90" fill="none" stroke="#E9DCC0" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="max-width:100%"><path d="M0 80h160" stroke="#2D5A47"></path>' + ghost + built + '</svg><div style="position:absolute;left:14px;bottom:10px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#C9A86A">' + esc(S[s].name[st.lang]) + '</div></div>' +
+      '<div class="scene gstage" style="margin:12px 22px 0;height:220px"><svg width="330" height="186" viewBox="0 0 160 90" fill="none" stroke="#E9DCC0" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="max-width:100%"><path d="M0 80h160" stroke="#2D5A47"></path>' + ghost + built + '</svg><div style="position:absolute;left:14px;bottom:10px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#C9A86A">' + esc(S[s].name[st.lang]) + '</div></div>' +
       '<div style="padding:16px 22px 0"><div class="kick" style="font-size:10px">' + esc(T.taskTitle) + '</div><div style="margin-top:4px;display:flex;justify-content:space-between;align-items:baseline;gap:10px"><div class="serif" style="font-size:22px;font-weight:700;line-height:1.15;color:#0E3B2C">' + esc(T.collect.replace('{n}', need).replace('{r}', R[S[s].res].toLowerCase())) + '</div><div class="serif" style="font-size:24px;font-weight:600;color:#1E5B45">' + Math.min(g.got, need) + ' / ' + need + '</div></div></div>' +
       '<div style="padding:14px 22px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">' + res + '</div><p style="margin:14px 22px 0;font-size:13px;line-height:1.5;color:#5C6B63">' + esc(T.hint) + '</p>' + stdTail(g, 'madinah', true);
   },
@@ -553,7 +577,7 @@ CFG.badr = {
       return '<button type="button" data-a="voice" data-i="' + i + '" class="' + (wr && i === g.wrong[g.wrong.length - 1] ? (g.shakeN % 2 ? 'shake' : 'shake2') : '') + '"' + (g.solved || wr ? ' disabled' : '') + ' style="min-height:58px;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;border:1px solid ' + bd + ';background:' + bg + ';color:#1B2B24;text-align:left;width:100%"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="' + (shown ? '#1E5B45' : '#A8854D') + '" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 26px"><path d="' + (all ? hand : ear) + '"></path></svg><span style="flex:1"><span style="display:block;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#7A5E2E">' + esc(T.voice + ' ' + (i + 1)) + '</span><span style="display:block;margin-top:2px;font-size:14px;line-height:1.4;color:' + (shown ? '#1B2B24' : '#7D8A83') + '">' + esc(shown ? text : T.tapToHear) + '</span></span></button>';
     }).join('');
     return stdTop(g, 'badr') +
-      '<div class="scene" style="margin:12px 22px 0;height:150px"><svg width="330" height="140" viewBox="0 0 160 68" fill="none" stroke="#E9DCC0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="max-width:100%"><path d="M0 60h160" stroke="#2D5A47"></path><path d="M10 22a8 3 0 1 0 16 0a8 3 0 1 0-16 0M34 30a8 3 0 1 0 16 0a8 3 0 1 0-16 0M58 22a8 3 0 1 0 16 0a8 3 0 1 0-16 0"></path><path class="flow" d="M18 26c10 14 40 18 74 20M42 34c10 8 30 10 50 12M66 26c6 10 16 16 26 20"></path><path d="M92 40h44v18H92z"></path><rect x="93" y="' + (57 - 16 * level / 10).toFixed(1) + '" width="42" height="' + (16 * level / 10).toFixed(1) + '" fill="#2F7E9A" stroke="none" opacity=".85"></rect><path d="M146 58V20M146 20h12l-3 4 3 4h-12"></path></svg><div style="position:absolute;left:14px;bottom:10px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#C9A86A">' + esc(T.cistern) + ' · ' + level * 10 + '%</div></div>' +
+      '<div class="scene gstage" style="margin:12px 22px 0;height:150px"><svg width="330" height="140" viewBox="0 0 160 68" fill="none" stroke="#E9DCC0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="max-width:100%"><path d="M0 60h160" stroke="#2D5A47"></path><path d="M10 22a8 3 0 1 0 16 0a8 3 0 1 0-16 0M34 30a8 3 0 1 0 16 0a8 3 0 1 0-16 0M58 22a8 3 0 1 0 16 0a8 3 0 1 0-16 0"></path><path class="flow" d="M18 26c10 14 40 18 74 20M42 34c10 8 30 10 50 12M66 26c6 10 16 16 26 20"></path><path d="M92 40h44v18H92z"></path><rect x="93" y="' + (57 - 16 * level / 10).toFixed(1) + '" width="42" height="' + (16 * level / 10).toFixed(1) + '" fill="#2F7E9A" stroke="none" opacity=".85"></rect><path d="M146 58V20M146 20h12l-3 4 3 4h-12"></path></svg><div style="position:absolute;left:14px;bottom:10px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#C9A86A">' + esc(T.cistern) + ' · ' + level * 10 + '%</div></div>' +
       '<div style="padding:14px 22px 0"><div class="kick" style="font-size:10px">' + esc(T.council) + ' · ' + esc(U().question) + ' ' + (g.stage + 1) + ' / 10</div><div class="serif" style="margin-top:4px;font-size:21px;font-weight:700;line-height:1.2;color:#0E3B2C">' + esc(tr[0]) + '</div><div style="margin-top:6px;font-size:13px;line-height:1.45;color:#5C6B63">' + esc(g.solved ? '' : all ? T.nowChoose : T.listenFirst) + '</div></div>' +
       '<div style="padding:10px 22px 0;display:flex;flex-direction:column;gap:8px">' + voices + '</div><div style="padding:10px 22px 0">' + feedbackHtml(Q) + '</div>' + stdTail(g, 'badr', false);
   },
@@ -580,7 +604,7 @@ CFG.uhud = {
     const spoils = [[96, 84], [104, 80], [112, 86], [120, 82], [128, 86], [88, 86]].map(([x, y], i) => '<circle class="pop" cx="' + x + '" cy="' + y + '" r="1.8" fill="#E9C46A" stroke="none" style="animation-delay:' + (i * 0.25).toFixed(2) + 's"></circle>').join('');
     const msg = g.failed ? T.failed : g.holding ? T.holding : T.ready;
     return stdTop(g, 'uhud') +
-      '<div class="scene" style="margin:12px 22px 0;height:230px"><svg width="330" height="200" viewBox="0 0 160 96" fill="none" stroke="#E9DCC0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="max-width:100%"><path d="M0 90L60 22L92 58L112 40L160 90"></path><path d="M10 90L40 54L70 90" stroke="#C9A86A"></path><path d="M36 50c6 3 6 9 0 12M36 50v12M36 56h10" stroke="#C9A86A" stroke-width="1.4"></path>' + spoils + '<path d="M0 90h160" stroke="#2D5A47"></path></svg>' +
+      '<div class="scene gstage" style="margin:12px 22px 0;height:230px"><svg width="330" height="200" viewBox="0 0 160 96" fill="none" stroke="#E9DCC0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="max-width:100%"><path d="M0 90L60 22L92 58L112 40L160 90"></path><path d="M10 90L40 54L70 90" stroke="#C9A86A"></path><path d="M36 50c6 3 6 9 0 12M36 50v12M36 56h10" stroke="#C9A86A" stroke-width="1.4"></path>' + spoils + '<path d="M0 90h160" stroke="#2D5A47"></path></svg>' +
       '<div id="bubble" hidden style="position:absolute;right:14px;bottom:16px;max-width:200px;padding:8px 12px;border-radius:12px 12px 2px 12px;background:#F5F0E6;font-size:13px;line-height:1.35;color:#7A2E14"></div><div style="position:absolute;left:14px;top:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#C9A86A">' + esc(T.place) + '</div></div>' +
       '<div style="padding:14px 22px 0"><div class="kick" style="font-size:10px">' + esc(T.taskTitle) + '</div><div class="serif" style="margin-top:4px;font-size:21px;font-weight:700;line-height:1.2;color:#0E3B2C">' + esc(T.taskText) + '</div><div id="hmsg" role="status" style="margin-top:6px;min-height:20px;font-size:13px;line-height:1.45;color:' + (g.failed ? '#7A2E14' : '#5C6B63') + '">' + esc(msg) + '</div></div>' +
       '<div style="display:flex;justify-content:center;padding:18px 0 8px"><button type="button" data-p="hold" aria-label="' + esc(T.hold) + '" style="position:relative;width:168px;height:168px;border-radius:50%;border:0;background:#0E3B2C;color:#F5F0E6;touch-action:none;user-select:none;-webkit-user-select:none"><svg width="168" height="168" viewBox="0 0 168 168" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none"><circle cx="84" cy="84" r="74" fill="none" stroke="#2D5A47" stroke-width="6"></circle><circle id="ring" cx="84" cy="84" r="74" fill="none" stroke="#C9A86A" stroke-width="6" stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="' + (465 * (1 - g.prog)).toFixed(1) + '" transform="rotate(-90 84 84)"></circle></svg><span class="serif" style="position:relative;display:block;font-size:22px;font-weight:700;line-height:1.1;padding:0 22px;pointer-events:none">' + esc(T.hold) + '</span><span id="secs" style="position:relative;display:block;margin-top:4px;font-size:12px;color:#C9D8CE;pointer-events:none">' + this.need(g).toFixed(1) + ' s</span></button></div>' + stdTail(g, 'uhud', true);
@@ -614,7 +638,7 @@ CFG.khandaq = {
     const rockSvg = rock ? '<path d="M' + (rx + 2) + ' 56l3-8 6-2 4 5-1 5z" fill="#5E6B63" stroke="#E9DCC0"></path><path class="pop" d="M' + (rx + 8) + ' 42v-5M' + (rx + 3) + ' 43l-3-4M' + (rx + 13) + ' 43l3-4" stroke="#E9C46A" stroke-width="1.2"></path>' : '';
     const bars = [[T.morale, 'bm', g.morale, '#1E5B45'], [T.food, 'bf', g.food, '#A8854D']].map(([l, id, v, c]) => '<div style="display:flex;align-items:center;gap:10px"><div style="flex:0 0 92px;font-size:12px;font-weight:600;color:#3E4D45">' + esc(l) + '</div><div style="flex:1;height:8px;border-radius:4px;background:#E3DBC8;overflow:hidden"><div id="' + id + '" style="height:100%;border-radius:4px;width:' + Math.max(0, v).toFixed(1) + '%;background:' + (v < 30 ? '#B4552F' : c) + '"></div></div></div>').join('');
     return stdTop(g, 'khandaq') +
-      '<div class="scene" style="margin:12px 22px 0;height:190px"><svg width="330" height="170" viewBox="0 0 160 82" fill="none" stroke="#E9DCC0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="max-width:100%"><path d="M8 22l5-7 5 7zM24 22l5-7 5 7zM40 22l5-7 5 7zM110 22l5-7 5 7zM126 22l5-7 5 7zM142 22l5-7 5 7z" stroke="#9FB6A8"></path><path d="M0 44h160" stroke="#2D5A47"></path>' + segs + '<path d="M40 74V64h10v10M56 74V60h12v14M74 74V66h8v8M100 74V62h12v12" stroke="#9FB6A8"></path>' + rockSvg + '</svg><div style="position:absolute;left:14px;bottom:8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#C9A86A">' + esc(T.place) + '</div></div>' +
+      '<div class="scene gstage" style="margin:12px 22px 0;height:190px"><svg width="330" height="170" viewBox="0 0 160 82" fill="none" stroke="#E9DCC0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="max-width:100%"><path d="M8 22l5-7 5 7zM24 22l5-7 5 7zM40 22l5-7 5 7zM110 22l5-7 5 7zM126 22l5-7 5 7zM142 22l5-7 5 7z" stroke="#9FB6A8"></path><path d="M0 44h160" stroke="#2D5A47"></path>' + segs + '<path d="M40 74V64h10v10M56 74V60h12v14M74 74V66h8v8M100 74V62h12v12" stroke="#9FB6A8"></path>' + rockSvg + '</svg><div style="position:absolute;left:14px;bottom:8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#C9A86A">' + esc(T.place) + '</div></div>' +
       '<div style="padding:12px 22px 0;display:flex;flex-direction:column;gap:8px">' + bars + '</div>' +
       '<div style="padding:14px 22px 0"><div class="kick" style="font-size:10px">' + esc(T.taskTitle) + '</div><div style="margin-top:4px;display:flex;justify-content:space-between;align-items:baseline;gap:10px"><div class="serif" style="font-size:21px;font-weight:700;line-height:1.2;color:#0E3B2C">' + esc(rock ? T.rockTask : T.task) + '</div><div class="serif" style="font-size:24px;font-weight:600;color:#1E5B45">' + Math.min(g.dig, need) + ' / ' + need + '</div></div><div role="status" style="margin-top:6px;min-height:20px;font-size:13px;line-height:1.45;color:' + (g.tired ? '#7A2E14' : '#5C6B63') + '">' + esc(g.tired ? T.tired : rock ? T.rockHint : T.hint) + '</div></div>' +
       '<div style="padding:12px 22px 0"><button type="button" class="btn" data-a="dig" style="min-height:72px;border-radius:16px;font-size:18px;touch-action:manipulation"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A86A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L15 9M13 5l6 6-3 3-6-6z"></path></svg>' + esc(T.dig) + '</button></div>' + stdTail(g, 'khandaq', true);
@@ -635,7 +659,7 @@ CFG.hudaibiyah = {
     const T = dataT('hudaibiyah'), Q = g.qs[g.stage], tr = qTr(Q);
     return stdTop(g, 'hudaibiyah') +
       '<div style="padding:14px 22px 0"><div class="kick" style="font-size:10px">' + esc(T.kicker) + ' · ' + (g.stage + 1) + ' / 10</div><div style="margin-top:4px;font-size:13px;line-height:1.45;color:#5C6B63">' + esc(T.howto) + '</div></div>' +
-      '<div style="margin:14px 22px 0;height:270px;position:relative"><div style="position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 4px;pointer-events:none"><span id="hl" style="font-size:12px;font-weight:600;text-transform:uppercase;color:#B4552F;opacity:.35">✕ ' + esc(T.no) + '</span><span id="hr" style="font-size:12px;font-weight:600;text-transform:uppercase;color:#1E5B45;opacity:.35">' + esc(T.yes) + ' ✓</span></div>' +
+      '<div class="gstage" style="margin:14px 22px 0;height:270px;position:relative"><div style="position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 4px;pointer-events:none"><span id="hl" style="font-size:12px;font-weight:600;text-transform:uppercase;color:#B4552F;opacity:.35">✕ ' + esc(T.no) + '</span><span id="hr" style="font-size:12px;font-weight:600;text-transform:uppercase;color:#1E5B45;opacity:.35">' + esc(T.yes) + ' ✓</span></div>' +
       '<div id="card" data-p="card" class="' + (g.wrong.length ? (g.shakeN % 2 ? 'shake' : 'shake2') : '') + '" style="position:absolute;left:26px;right:26px;top:8px;bottom:8px;border-radius:18px;border:1px solid ' + (g.solved ? '#1E5B45' : '#D6C9AC') + ';background:' + (g.solved ? '#E6F0EA' : '#FBF8F1') + ';box-shadow:0 10px 24px rgba(14,59,44,.12);padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;touch-action:none;user-select:none;cursor:grab;transition:transform .3s ease"><svg width="64" height="40" viewBox="0 0 60 40" fill="none" stroke="#1E5B45" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 38V22M30 22c-12 0-14-12-6-14c2-6 10-6 12 0c8 2 6 14-6 14M10 38h40"></path></svg><div class="serif" style="font-size:22px;font-weight:600;line-height:1.25;color:#0E3B2C;text-align:center">' + esc(tr[0]) + '</div></div></div>' +
       '<div style="padding:12px 22px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">' + optsHtml(Q, ['✓', '✕']) + '</div><div style="padding:10px 22px 0">' + feedbackHtml(Q) + '</div>' + stdTail(g, 'hudaibiyah', false);
   }
@@ -658,7 +682,7 @@ CFG.sahabat = {
     const shown = g.solved ? 3 : 1 + (g.el >= 4) + (g.el >= 8);
     const clues = tr[5].slice(0, shown).map((c, i) => '<div class="rise" style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45"><span style="flex:0 0 22px;height:22px;border-radius:50%;background:#F0E8D6;color:#7A5E2E;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center">' + (i + 1) + '</span><span>' + esc(c) + '</span></div>').join('');
     return stdTop(g, 'sahabat') +
-      '<div class="scene" style="margin:12px 22px 0;height:190px"><svg width="240" height="160" viewBox="0 0 60 40" fill="none" stroke="#E9DCC0" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + svgPaths(mo[0], 'draw' + (g.solved ? '' : ' slow')) + '<g class="mv">' + svgPaths(mo[1], 'draw' + (g.solved ? '' : ' slow'), ' stroke="#C9A86A"') + '</g></svg><div id="bonus" style="position:absolute;right:12px;top:12px;padding:4px 10px;border-radius:999px;background:#1E5B45;font-size:11px;font-weight:600;color:#F5E6B8">' + esc(this.bonusText(g)) + '</div></div>' +
+      '<div class="scene gstage" style="margin:12px 22px 0;height:190px"><svg width="240" height="160" viewBox="0 0 60 40" fill="none" stroke="#E9DCC0" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + svgPaths(mo[0], 'draw' + (g.solved ? '' : ' slow')) + '<g class="mv">' + svgPaths(mo[1], 'draw' + (g.solved ? '' : ' slow'), ' stroke="#C9A86A"') + '</g></svg><div id="bonus" style="position:absolute;right:12px;top:12px;padding:4px 10px;border-radius:999px;background:#1E5B45;font-size:11px;font-weight:600;color:#F5E6B8">' + esc(this.bonusText(g)) + '</div></div>' +
       '<div style="padding:14px 22px 0"><div class="kick" style="font-size:10px">' + esc(U().question) + ' ' + (g.stage + 1) + ' / 10</div><h1 class="serif" style="margin:2px 0 0;font-size:26px;font-weight:600;color:#0E3B2C">' + esc(T.who) + '</h1></div>' +
       '<div style="padding:8px 22px 0;display:flex;flex-direction:column;gap:6px">' + clues + (shown < 3 ? '<div style="font-size:12px;color:#7D8A83">' + esc(T.more) + '</div>' : '') + '</div>' +
       '<div style="padding:12px 22px 0;display:flex;flex-direction:column;gap:8px">' + optsHtml(Q) + '</div><div style="padding:10px 22px 0">' + feedbackHtml(Q) + '</div>' + stdTail(g, 'sahabat', false);
@@ -678,7 +702,7 @@ CFG['garis-masa'] = {
     const pool = D.timeline.order.filter((i) => i >= g.placed).map((i) => '<button type="button" data-a="tl" data-i="' + i + '" class="' + (g.bad === i ? (g.shakeN % 2 ? 'shake' : 'shake2') : '') + '" style="min-height:46px;padding:9px 14px;border-radius:12px;text-align:left;font-size:14px;line-height:1.35;color:#1B2B24;border:1px solid ' + (g.bad === i ? '#B4552F' : '#D6C9AC') + ';background:' + (g.bad === i ? '#F8EDE6' : '#FBF8F1') + '">' + esc(E[i][st.lang]) + '</button>').join('');
     return gameHeader(T.game, g.placed + ' / ' + E.length + ' ' + T.placedL) + progressBar(E.length, g.placed, done) +
       '<div style="padding:12px 22px 0"><h1 class="serif" style="margin:0;font-size:28px;font-weight:600;line-height:1.1;color:#0E3B2C">' + esc(T.title) + '</h1><p style="margin:6px 0 0;font-size:14px;line-height:1.55;color:#3E4D45">' + esc(T.howto) + '</p></div>' +
-      '<div style="margin:14px 22px 0;padding:16px 16px 8px;border-radius:16px;background:#0E3B2C">' + slots + '</div>' +
+      '<div class="gstage gslots" style="margin:14px 22px 0;padding:16px 16px 8px;border-radius:16px;background:#0E3B2C">' + slots + '</div>' +
       (done ? '' : '<div style="padding:14px 22px 0;display:flex;flex-direction:column;gap:8px"><div class="kick">' + esc(T.pick) + '</div>' + pool + '</div>') +
       (g.phase === 'end' ? endHtml({ endKicker: T.fun, endTitle: g.mistakes ? g.mistakes + ' ' + T.mis : T.perfect, endText: T.fact }, ['M10 40h140', 'M24 34v12M52 34v12M80 34v12M108 34v12M136 34v12'], E.length) : '');
   },
@@ -774,7 +798,7 @@ window.addEventListener('hashchange', route);
 // ---------- boot ----------
 (async () => {
   try {
-    const r = await fetch('data.json?v=2');
+    const r = await fetch('data.json?v=3');
     prep(await r.json());
   } catch (e) { const b = $('#boot'); if (b) b.textContent = 'Permainan tidak dapat dimuatkan. Sila muat semula halaman.'; return; }
   route();

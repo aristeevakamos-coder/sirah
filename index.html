@@ -50,6 +50,27 @@ a{color:var(--g)}
   .cardgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important}
   .card{height:200px!important}
   .sheet{max-width:520px;padding:24px 30px 30px}
+  /* games: stage left, play panel right */
+  #app.v-game{max-width:1120px}
+  #app.v-game .top{padding:18px 28px 10px}
+  .gcols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;padding:14px 28px 0;align-items:start}
+  .gl{position:sticky;top:20px}
+  .gl>.gstage{margin:0!important}
+  .gl>.scene{height:min(440px,calc(100vh - 220px))!important}
+  .gl>.scene>svg{width:92%!important;height:auto!important;max-height:88%}
+  .gl>.gmap svg{max-height:calc(100vh - 190px);width:100%}
+  .gl>.gstage[style*="270px"]{height:360px!important}
+  .gr>*{margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}
+  .gr>:first-child{margin-top:0!important;padding-top:0!important}
+  .gend{padding-top:48px!important}.gend>*{max-width:560px;width:100%}.gend>.kick,.gend>h1,.gend>p,.gend>div[role]{width:auto}
+  /* account */
+  #app.v-acct{max-width:1000px}
+  #app.v-acct .top{padding:18px 28px 10px}
+  .login{max-width:480px;margin:0 auto}
+  .acctabs{max-width:560px;margin:0 auto;width:100%}
+  .prof{flex-direction:row!important;align-items:flex-start;gap:28px!important;padding:22px 28px 32px!important}
+  .pl{flex:1 1 0}.pr{flex:1 1 0;padding:18px 20px;border-radius:16px;background:#FBF8F1;border:1px solid #E3DBC8}
+  .rankw{max-width:640px;margin:0 auto;width:100%}
 }
 @media (min-width:900px) and (max-width:1100px){.cardgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 .fact{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;background:var(--g);color:var(--iv)}
@@ -80,6 +101,6 @@ a{color:var(--g)}
   </div>
 </main>
 <script src="config.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
