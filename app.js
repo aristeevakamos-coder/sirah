@@ -773,7 +773,7 @@ window.addEventListener('hashchange', route);
 // ---------- boot ----------
 (async () => {
   try {
-    const r = await fetch('data.json');
+    const r = await fetch('data.json?v=2');
     prep(await r.json());
   } catch (e) { const b = $('#boot'); if (b) b.textContent = 'Permainan tidak dapat dimuatkan. Sila muat semula halaman.'; return; }
   route();
